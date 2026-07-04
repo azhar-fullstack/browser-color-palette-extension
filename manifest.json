@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Color Palette Extractor",
+  "version": "1.0.0",
+  "description": "Pick colors from webpages, organize palettes, and export as PNG or text.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Color Palette Extractor",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["shared/color-utils.js", "content/eyedropper.js"],
+      "css": ["content/eyedropper.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
